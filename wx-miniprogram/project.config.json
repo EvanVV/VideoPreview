@@ -1,0 +1,15 @@
+{
+  "description": "视频扫码播放小程序（对接内容仓库后端）",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "projectname": "video-qr-share-mini",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "ignoreUploadUnusedFiles": true
+  }
+}

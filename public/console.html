@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="icon" href="/favicon.ico" />
+<title>李狗嫌的内容仓库</title>
+<style>
+  :root{
+    --bg:#0f1114;--panel:#171a1f;--panel2:#1d2127;--line:#282e36;
+    --text:#e6e9ee;--muted:#8f98a3;--accent:#4cc38a;--danger:#e5686f;--warn:#e3b341;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);min-height:100vh;
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    padding:22px 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.3px}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .btn{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+    padding:8px 14px;border-radius:10px;font-size:13px;transition:.16s;font-family:inherit}
+  .btn:hover{border-color:#3a4551;background:#232830}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#08211a;font-weight:600}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:var(--danger)}
+  .btn.small{padding:5px 9px;font-size:12px;border-radius:8px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:0}
+  .tab{padding:9px 14px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent)}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .panel h2{font-size:13px;font-weight:600;margin:0 0 14px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+
+  input[type=text],input[type=password],input[type=number],select{
+    background:#12151a;border:1px solid var(--line);color:var(--text);border-radius:10px;
+    padding:9px 12px;font-size:13px;outline:none;width:100%;font-family:inherit}
+  input:focus,select:focus{border-color:var(--accent)}
+  select{cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label{font-size:12px;color:var(--muted)}
+  .field .hint{font-size:11px;color:#6f7885}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .grow{flex:1;min-width:180px}
+
+  #dropZone{border:1px dashed #39424d;border-radius:var(--radius);padding:28px 18px;text-align:center;
+    color:var(--muted);cursor:pointer;transition:.16s;background:#12151a}
+  #dropZone.drag{border-color:var(--accent);background:#131c18;color:var(--text)}
+  #dropZone strong{display:block;color:var(--text);font-size:15px;margin-bottom:6px;font-weight:600}
+  .filemeta{font-size:12px;color:var(--muted);margin-top:10px}
+  .bar{height:6px;background:#11151a;border-radius:999px;overflow:hidden;margin-top:12px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;gap:14px}
+  .card .qr{width:92px;height:92px;background:#fff;border-radius:8px;flex:0 0 auto;overflow:hidden;cursor:zoom-in}
+  .card .qr img{width:100%;height:100%;display:block}
+  .card .info{min-width:0;flex:1;display:flex;flex-direction:column}
+  .card .title{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .card .link{font-size:11px;color:#7f8b98;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .acts{display:flex;gap:6px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .tag.warn{color:var(--warn);border-color:#4a4020}
+  .tag.ok{color:var(--accent);border-color:#24553b}
+  .tag.loading{color:var(--warn);border-color:#4a4020}
+  .tag.unknown{color:var(--muted);border-color:var(--line)}
+
+  .empty{color:var(--muted);text-align:center;padding:34px;border:1px dashed var(--line);border-radius:var(--radius)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:16px;padding:16px;text-align:center;max-width:340px;width:100%}
+  .modal .box img{width:100%;max-width:300px;display:block;margin:0 auto}
+  .modal .box p{color:#111;font-size:12px;word-break:break-all;margin:10px 0 0}
+
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#232830;border:1px solid var(--line);
+    color:var(--text);padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:60;max-width:80vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .notice{border:1px solid #3a3320;background:#1c1913;color:#d9c58a;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7}
+  .kicker{font-size:12px;color:var(--muted);margin-top:6px}
+  .none{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1 id="siteTitle">李狗嫌的内容仓库</h1>
+      <span class="chip" id="driverChip">storage</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" id="logoutBtn">退出登录</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-view="videos">视频</div>
+    <div class="tab" data-view="settings">设置</div>
+  </div>
+
+  <!-- ============================ 视频 ============================ -->
+  <div id="view-videos">
+    <div class="panel">
+      <h2>上传视频</h2>
+      <div id="dropZone">
+        <strong>把视频拖到这里，或点击选择文件</strong>
+        <span>支持 MP4 / MOV / WebM，单个上限 <span id="maxMb">2048</span> MB</span>
+        <input type="file" id="fileInput" accept="video/*" style="display:none" />
+      </div>
+      <div class="filemeta" id="fileMeta"></div>
+      <div class="bar" id="bar"><i></i></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="field"><label>标题（留空用文件名）</label><input type="text" id="titleInput" placeholder="例如：样片 A" /></div>
+        <div class="field"><label>访问密码（可选）</label><input type="password" id="videoPwdInput" placeholder="留空表示公开" /></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="uploadBtn" disabled>开始上传</button>
+        <span class="kicker" id="uplHint">上传后生成访问链接</span>
+      </div>
+    </div>
+
+    <div class="list">
+      <h2 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:24px 0 12px">
+        已上传（<span id="count">0</span>）
+      </h2>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" style="display:none">还没有视频，先上传一个吧</div>
+    </div>
+  </div>
+
+  <!-- ============================ 设置 ============================ -->
+  <div id="view-settings" class="none">
+    <div class="panel">
+      <h2>站点外观</h2>
+      <div class="grid">
+        <div class="field">
+          <label>站点标题</label>
+          <input type="text" id="appSiteTitle" maxlength="60" placeholder="留空用默认标题" />
+          <span class="hint">显示在后台、登录页左上角和浏览器标签页</span>
+        </div>
+        <div class="field">
+          <label>站点图标（favicon）</label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <img id="faviconPreview" alt="图标预览" style="width:32px;height:32px;border-radius:6px;background:#171a1f" />
+            <button class="btn" id="faviconUploadBtn">上传图标</button>
+            <button class="btn" id="faviconResetBtn">恢复默认</button>
+            <input type="file" id="faviconInput" accept=".png,.jpg,.jpeg,.gif,.ico,.webp,.svg" style="display:none" />
+          </div>
+          <span class="hint">建议 32×32 或 64×64，PNG / ICO / SVG 均可，最大 512KB</span>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="saveAppBtn">保存外观</button>
+        <span class="kicker" id="appMsg"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>存储后端</h2>
+      <div class="grid">
+        <div class="field">
+          <label>存储驱动</label>
+          <select id="driverSelect">
+            <option value="local">本地磁盘（服务器 /data/storage）</option>
+            <option value="oss">阿里云 OSS</option>
+            <option value="cos">腾讯云 COS</option>
+            <option value="s3">S3 兼容（MinIO / R2 / AWS）</option>
+            <option value="vod-aliyun">阿里云 视频点播 VOD（转码 + HLS）</option>
+            <option value="vod-tencent">腾讯云 点播 VOD（转码 + HLS）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>目录前缀</label>
+          <input type="text" id="prefixInput" placeholder="videos" />
+          <span class="hint">对象存储里的路径前缀，例如 videos/xxx.mp4</span>
+        </div>
+      </div>
+
+      <div id="driverFields" style="margin-top:16px"></div>
+
+      <div id="vodNotice" class="notice none"></div>
+
+      <div class="row">
+        <button class="btn" id="testBtn">测试连接</button>
+        <button class="btn primary" id="saveBtn">保存</button>
+        <span class="kicker" id="settingsMsg"></span>
+      </div>
+      <span class="kicker">密钥只存在服务器 data/settings.json（权限 600），接口不会把明文回传给浏览器；留空表示不修改已保存的值。</span>
+    </div>
+
+    <div class="panel">
+      <h2>登录与安全</h2>
+      <div class="grid">
+        <div class="field">
+          <label>登录失败上限（次）</label>
+          <input type="number" id="loginMaxFail" min="3" max="50" step="1" />
+          <span class="hint">同一 IP 连续失败达到该次数就锁定</span>
+        </div>
+        <div class="field">
+          <label>锁定时长（分钟）</label>
+          <input type="number" id="loginLockMinutes" min="1" max="1440" step="1" />
+        </div>
+        <div class="field">
+          <label>登录有效期（小时）</label>
+          <input type="number" id="sessionHours" min="1" max="168" step="1" />
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="saveSecBtn">保存安全设置</button>
+      </div>
+      <span class="kicker">已启用：密码登录 + 失败锁定 + SameSite Cookie + CSRF 头校验 + CSP + 上传类型嗅探 + 路径穿越防护。</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal">
+  <div class="box">
+    <img id="qrBig" alt="二维码" />
+    <p id="qrLink"></p>
+    <button class="btn" style="margin-top:12px;color:#111" id="closeQr">关闭</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="/assets/console.js"></script>
+</body>
+</html>

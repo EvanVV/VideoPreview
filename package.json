@@ -1,0 +1,28 @@
+{
+  "name": "video-qr-share",
+  "version": "2.0.3",
+  "private": true,
+  "description": "上传本地视频 -> 生成播放页 + 二维码 -> 手机扫码观看",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "bash scripts/smoke-test.sh"
+  },
+  "dependencies": {
+    "@alicloud/pop-core": "^1.8.0",
+    "express": "^4.21.2",
+    "hls.js": "^1.7.4",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4",
+    "tencentcloud-sdk-nodejs-vod": "^4.1.343"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "^3.1164.0",
+    "@aws-sdk/s3-request-presigner": "^3.1164.0",
+    "aliyun-sdk-oss": "^3.17.4",
+    "cos-nodejs-sdk-v5": "^2.14.6"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+data/
+data-test/
+.env
+.env.local
+*.log
+*.tar
+*.tar.gz
+*.key
+*.pem
+.DS_Store
+video-qr-share-*.tar*

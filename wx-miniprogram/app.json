@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/play/play"
+  ],
+  "window": {
+    "navigationBarTitleText": "视频播放",
+    "navigationBarBackgroundColor": "#111111",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f1115"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

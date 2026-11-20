@@ -1,0 +1,41 @@
+# 适配你的环境：NPM（Nginx Proxy Manager）接管宿主机 80/443，
+# 本服务不映射宿主机端口，容器直接接到 NPM 所在的同一个 bridge 网络，
+# 由 NPM 用 容器名:8080 反代进来。
+
+services:
+  video-qr-share:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: video-qr-share:2.0.3
+    container_name: video-qr-share
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/data
+    volumes:
+      # 数据目录：db.json / settings.json / .secret / local 模式下的视频
+      - ./data:/data
+    networks:
+      - npmbridge
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 8s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# 外部网络：填 NPM 容器所在的那个 bridge 名字（见 .env 里的 DOCKER_BRIDGE）。
+# 查名字：docker network ls，找 NPM 容器接入的网络；
+# 确认命令：docker inspect <npm容器名> --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}'
+networks:
+  npmbridge:
+    external: true
+    name: ${DOCKER_BRIDGE}

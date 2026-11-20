@@ -1,0 +1,54 @@
+<view class="page">
+
+  <!-- 加载中 -->
+  <view wx:if="{{state === 'loading'}}" class="center">
+    <view class="spinner"></view>
+    <view class="hint">加载中…</view>
+  </view>
+
+  <!-- 密码门禁 -->
+  <view wx:elif="{{state === 'gate'}}" class="center gate">
+    <view class="title">{{title}}</view>
+    <input
+      class="input"
+      password
+      placeholder="请输入访问密码"
+      value="{{password}}"
+      bindinput="onPasswordInput"
+      confirm-type="done"
+      bindconfirm="onUnlockTap"
+    />
+    <button class="btn" loading="{{unlockBusy}}" bindtap="onUnlockTap">解锁播放</button>
+    <view wx:if="{{errorMsg}}" class="error">{{errorMsg}}</view>
+  </view>
+
+  <!-- 转码中，自动重试 -->
+  <view wx:elif="{{state === 'processing'}}" class="center">
+    <view class="hint">{{errorMsg}}，{{retrySeconds}} 秒后自动重试…</view>
+  </view>
+
+  <!-- 错误 -->
+  <view wx:elif="{{state === 'error'}}" class="center">
+    <view class="error big">⚠️</view>
+    <view class="error">{{errorMsg}}</view>
+    <button class="btn ghost" bindtap="onRetryTap">重试</button>
+  </view>
+
+  <!-- 播放 -->
+  <view wx:else class="stage">
+    <video
+      class="player"
+      src="{{url}}"
+      controls
+      autoplay="{{false}}"
+      object-fit="contain"
+      bindplay="onPlay"
+      binderror="onError"
+    />
+    <view class="meta">
+      <view class="title">{{title}}</view>
+      <view class="badge">{{badge}}</view>
+    </view>
+  </view>
+
+</view>

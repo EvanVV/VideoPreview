@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" href="/favicon.ico" />
+<title>视频播放</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:#000;color:#e8ebef;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0;width:100%}
+  .player-box{position:relative;width:100%;max-width:100vw}
+  video{width:100%;max-width:100vw;max-height:78vh;background:#000;outline:none}
+  .quality{position:absolute;top:10px;right:10px;z-index:2;background:rgba(18,21,26,.82);
+    border:1px solid #2b323b;color:#fff;border-radius:9px;padding:6px 9px;font-size:12px;outline:none;font-family:inherit}
+  .meta{padding:12px 16px 26px;color:#aeb6c0;font-size:13px}
+  .meta h1{font-size:16px;color:#fff;font-weight:600;margin:0 0 6px;line-height:1.45}
+  .badge{font-size:12px;color:#8b95a1}
+
+  .gate{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .gate h2{font-size:17px;margin:0 0 8px;color:#fff;font-weight:600}
+  .gate p{color:#8b95a1;font-size:13px;margin:0 0 18px}
+  .gate input{width:100%;max-width:300px;padding:11px 13px;border-radius:10px;border:1px solid #2b323b;
+    background:#14171c;color:#fff;font-size:15px;outline:none;font-family:inherit}
+  .gate input:focus{border-color:#4cc38a}
+  .gate button{margin-top:12px;width:100%;max-width:300px;padding:11px 13px;border-radius:10px;border:0;
+    background:#4cc38a;color:#062018;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
+  .gate button:disabled{opacity:.6}
+
+  .loading,.error,.processing{flex:1;display:flex;align-items:center;justify-content:center;color:#8b95a1;
+    font-size:14px;text-align:center;padding:24px}
+  .error{color:#e08b91;flex-direction:column;gap:10px}
+  .processing{flex-direction:column;gap:14px;color:#c6ccd4}
+  .spinner{width:26px;height:26px;border:2px solid #2a313a;border-top-color:#4cc38a;border-radius:50%;
+    animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#222831;border:1px solid #333c46;
+    color:#fff;font-size:13px;padding:8px 15px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;max-width:80vw}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="loading" id="loading"><div class="spinner"></div></div>
+<div class="error" id="errorBox" style="display:none"></div>
+
+<div class="processing" id="processing" style="display:none">
+  <div class="spinner"></div>
+  <div id="processingText">云端正在转码，稍等一下…</div>
+</div>
+
+<div class="gate" id="gate">
+  <h2>该视频需要访问密码</h2>
+  <p>请输入分享者提供的密码</p>
+  <input type="password" id="pwd" placeholder="访问密码" autocomplete="off" />
+  <button id="gateBtn">进入观看</button>
+</div>
+
+<div class="stage" id="stage" style="display:none">
+  <div class="player-box">
+    <video id="player" controls playsinline preload="metadata" webkit-playsinline controlslist="nodownload"></video>
+    <select id="quality" class="quality" hidden aria-label="清晰度"></select>
+  </div>
+</div>
+
+<div class="meta" id="meta" style="display:none">
+  <h1 id="title"></h1>
+  <div class="badge" id="badge"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/assets/play.js"></script>
+</body>
+</html>
